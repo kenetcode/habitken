@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: habitken-db
+    restart: always
+    environment:
+      POSTGRES_USER: habit
+      POSTGRES_PASSWORD: securedb2026
+      POSTGRES_DB: habitken_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
